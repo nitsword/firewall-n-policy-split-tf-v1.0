@@ -1,0 +1,3 @@
+domain,action,description
+.hashicorp.io,ALLOW,Hashicorp registry and subdomains
+.apple.com,ALLOW,Apple registry and subdomains
