@@ -83,6 +83,7 @@ locals {
       rule_name        = lookup(row, "rule_name", "N/A")
       message          = lookup(row, "message", "N/A")
       csre_no          = lookup(row, "csre_no", "N/A")
+      content          = lookup(row, "content", "")
       sid              = row.sid
     }
   ]
@@ -91,7 +92,7 @@ locals {
   # Pattern: action protocol source_ip source_port direction destination_ip destination_port (msg:"CSRE_NO"; sid:SID;)
   suricata_rule_list = [
     for row in local.suricata_rules_normalized :
-    format("%s %s %s %s %s %s %s (msg:\"%s | %s | %s\"; sid:%s;)",
+    format("%s %s %s %s %s %s %s (msg:\"%s | %s | %s\"; %ssid:%s;)",
       row.action,
       row.protocol,
       # ---- SOURCE IP HANDLING ----
@@ -124,6 +125,7 @@ locals {
       row.rule_name,
       row.message,
       row.csre_no,
+      row.content != "" ? "${trimspace(row.content)}; " : "",
       row.sid
     )
   ]

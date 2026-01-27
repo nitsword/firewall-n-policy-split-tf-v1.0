@@ -1,5 +1,8 @@
-action,protocol,source_ip,source_port,direction,destination_ip,destination_port,rule_name,message,csre_no,sid
-drop,http,HOME_NET,any,->,0.0.0.0/0,443,dev-app1-drop-rule,block secure port access,CHG00001,2026011401
-alert,tcp,HOME_NET,any,->,0.0.0.0/0,443,dev-app1-alert-rule,allow secure tcp,CHG00002,2026011402
-alert,tcp,HOME_NET,any,->,!HOME_NET,443,dev-app1-alert-rule,allow secure tcp,CHG00003,2026011403
-pass,tcp,S3_IP_RANGE,any,->,0.0.0.0/0,443,npe-app1-allow-rule,allow secure tcp,CHG00007,2026012101
+action,protocol,source_ip,source_port,direction,destination_ip,destination_port,rule_name,message,csre_no,content,sid
+drop,http,HOME_NET,any,->,0.0.0.0/0,443,dev-app1-drop-rule,block secure port access,CHG00001,,2026011401
+alert,tcp,HOME_NET,any,->,0.0.0.0/0,443,dev-app1-alert-rule,allow secure tcp,CHG00002,,2026011402
+alert,tcp,HOME_NET,any,->,!HOME_NET,443,dev-app1-alert-rule,allow secure tcp,CHG00003,,2026011403
+pass,tcp,S3_IP_RANGE,any,->,0.0.0.0/0,443,npe-app1-allow-rule,allow secure tcp,CHG00007,,2026012101
+pass,tcp,"[10.0.1.5,10.0.1.10]","[80,443,8080]",->,!S3_IP_RANGE,443,npe-app1-allow-rule,allow secure tcp,CHG00008,,2026012701
+pass,http,any,any,->,$EXTERNAL_NET,any,npe-app2-allow-rule,allow secure git,CHG00009,"flow:established,to_server; http.method; content:""POST""; http.host; content:""github.com""; http.uri; content:""/test/""",2026012102
+pass,http,any,5000:5010,->,"[10.0.5.20,10.0.3.15]",any,npe-app3-allow-rule,allow secure git,CHG00010,"flow:to_server,established; http.method; content:""GET""; http.uri; content:"".sql.gz""; fast_pattern; content:""/backup/""; http.host; content:""dev-internal.com""",2026012103
